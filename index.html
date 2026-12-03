@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last Escape</title>
+  <meta name="description" content="A mysterious escape room game: solve three riddles to break free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style room.css">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap"
+  />
+
+</head>
+
+<body>
+  <main class="scene" id="scene" data-room="welcome">
+    <div class="dust-layer" id="dust" aria-hidden="true"></div>
+    <div class="candle-glow" aria-hidden="true"></div>
+
+    <!-- ========== Welcome screen ========== -->
+    <section class="screen-center" id="welcome-screen">
+      <div class="keyhole" aria-hidden="true"></div>
+      <p class="eyebrow mt-10 fade-up d1">Four rooms · Four riddles · One way out</p>
+      <h1 class="title big d2">The Last <em>Escape</em></h1>
+      <p class="intro fade-up d3">
+        The door slammed shut behind you. The candles are burning low, and somewhere in the dark
+        a clock is counting. Solve the riddles of each room before the house keeps you forever.
+      </p>
+      <ul class="welcome-preks fade-up d3" aria-label="Game pverview">
+        <li>4 themed rooms</li>
+        <li>Live timer &amp; attempt counter</li>
+        <li>Custom sound &amp; room art</li>
+      </ul>
+      <button type="button" class="btn-gold start-btn fade-up d4" id="start-btn">Start Game</button>
+      <p class="small-caps fade-up d5">The timer begins when you enter</p>
+    </section>
+
+    <!-- ========== Game screen ========== -->
+    <div class="game-wrap hidden" id="game-screen">
+      <header class="fade-in">
+        <div class="header-top">
+          <p class="brand">The Last Escape</p>
+          <button type="button" id="sound-toggle-btn" class="sound-btn" aria-pressed="false">
+            sound: On
+          </button>
+          <div class="timer" aria-label="Time elapsed">
+            <span class="timer-dot" aria-hidden="true"></span>
+            <span id="timer">00:00</span>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span>Room <span class="accent" id="room-number">1</span> of 4</span>
+          <span><span id="solved-count">0</span> solved</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4"
+             aria-valuenow="0" aria-label="Rooms solved" id="progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </header>
+      <div class="room-dots" id="room-dots" aria-label="Rooms progress"></div>
+      <article class="panel fade-up" id="room-panel">
+        <div class="room-art" id="room-art"></div>
+
+        <p class="eyebrow mt-6" id="room-kicker"></p>
+        <h2 class="room-name" id="room-name"></h2>
+        <p class="room-story" id="room-story"></p>
+
+        <div class="riddle">
+          <p class="riddle-label">The riddle</p>
+          <p class="riddle-question" id="room-question"></p>
+          <p class="clue" id="room-clue"></p>
+        </div>
+
+        <form class="answer-form" id="answer-form">
+          <label for="answer-input" class="sr-only">Your answer</label>
+          <div class="answer-row" id="answer-row">
+            <input id="answer-input" class="answer-input" autocomplete="off" />
+            <button type="submit" class="btn-gold" id="submit-btn">Submit</button>
+          </div>
+        </form>
+
+        <p class="feedback hidden" role="status" id="feedback"></p>
+
+        <div class="actions">
+          <button type="button" class="btn-outline" id="hint-btn" aria-expanded="false">Hint</button>
+          <button type="button" class="btn-gold hidden" id="next-btn">Enter Next Room →</button>
+        </div>
+
+        <p class="hint hidden" id="hint">
+          <span class="eyebrow">Hint</span><span id="hint-text"></span>
+        </p>
+      </article>
+    </div>
+
+    <!-- ========== Win screen ========== -->
+    <section class="screen-center hidden" id="win-screen">
+      <div class="door-light" aria-hidden="true"></div>
+      <p class="eyebrow mt-10 fade-up">Congratulations</p>
+      <h1 class="title inline d1">You <em>Escaped</em></h1>
+      <p class="intro fade-up d2">
+        Cold night air rushes in as the last door opens. The house sighs behind you, its riddles
+        finally answered.
+      </p>
+      <div class="final-time fade-up d3">
+        <p class="final-time-label">Total time</p>
+        <p class="final-time-value" id="final-time">00:00</p>
+        <p class="win-stats">Wrong attempts:<strong id="final-wrong">0</strong></p>
+      </div>
+      <button type="button" class="btn-gold start-btn fade-up d4" id="play-again-btn">Play Again</button>
+    </section>
+  </main>
+
+  <script src="script room.js"></script>
+</body>
+</html>
